@@ -17,7 +17,8 @@ def test_retry_and_endpoint_config():
 
 def test_explicit_profile_and_identity(monkeypatch, tmp_path):
     path = tmp_path / "example"
-    path.write_text("[pilot]\naws_access_key_id=temporary\naws_secret_access_key=example\naws_session_token=token\n")
+    path.write_text("[pilot]\naws_access_key_id=temporary\naws_secret_access_key=example\naws_session_token=token\n",
+                    encoding="utf-8-sig")
     expiry = datetime.now(timezone.utc) + timedelta(minutes=20)
     settings = Settings(origin="https://example.test", secure=True, live=True,
                         principal="arn:aws:iam::999999999999:role/Platform",

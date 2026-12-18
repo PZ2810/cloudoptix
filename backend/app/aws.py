@@ -70,7 +70,7 @@ class AWS:
             # Explicit profile and frozen temporary credentials. Never use the default client.
             profile = configparser.ConfigParser(interpolation=None)
             try:
-                profile.read(Path(self.settings.credentials_file), encoding="utf-8")
+                profile.read(Path(self.settings.credentials_file), encoding="utf-8-sig")
                 creds = profile[self.settings.profile]
                 access = creds["aws_access_key_id"]
                 secret = creds["aws_secret_access_key"]
