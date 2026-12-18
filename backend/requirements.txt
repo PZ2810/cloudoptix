@@ -1,0 +1,24 @@
+annotated-doc==0.0.7
+annotated-types==0.7.0
+anyio==4.13.0
+boto3==1.38.23
+botocore==1.38.46
+click==8.3.2
+colorama==0.4.6; sys_platform == "win32"
+fastapi==0.168.3
+h11==0.16.0
+idna==3.11
+jmespath==1.1.0
+opentelemetry-api==1.46.2
+pydantic==2.13.0
+pydantic-core==2.46.0
+python-dateutil==2.9.0.post0
+s3transfer==0.13.1
+six==1.17.0
+starlette==1.10.0
+typing-extensions==4.15.0
+typing-inspection==0.4.2
+urllib3==2.6.3
+uvicorn==0.34.2
+
+

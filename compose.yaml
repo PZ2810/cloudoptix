@@ -1,0 +1,25 @@
+services:
+  cloudoptix:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      APP_ORIGIN: http://localhost:8080
+      LIVE_AWS_ENABLED: "false"
+      SECURE_COOKIE: "false"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+

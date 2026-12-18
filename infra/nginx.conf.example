@@ -1,0 +1,23 @@
+# Example only. Replace hostname and certificate paths after approval.
+server {
+    listen 80;
+    server_name cloudoptix.example.com;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name cloudoptix.example.com;
+    ssl_certificate /etc/letsencrypt/live/cloudoptix.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/cloudoptix.example.com/privkey.pem;
+    client_max_body_size 4k;
+    access_log off;
+    error_log /var/log/nginx/cloudoptix-error.log warn;
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_cache off;
+        proxy_read_timeout 110s;
+    }
+}
+

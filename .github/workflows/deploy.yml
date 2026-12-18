@@ -1,0 +1,23 @@
+name: Approved deployment checklist
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Reviewed immutable image digest"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  review:
+    if: ${{ vars.CLOUDOPTIX_DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Validate requested image digest and operator gate
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "Review gate passed. Follow docs/deployment.md for separately approved host actions."
+
