@@ -48,6 +48,11 @@ Open `http://localhost:8080`. The Compose service binds to loopback (`127.0.0.1`
 
 ## Architecture
 
+![CloudOptix Architecture & AWS Integration](docs/architecture.jpg)
+
+<details>
+<summary>Mermaid diagram</summary>
+
 ```mermaid
 flowchart LR
  B[Browser] -->|Same-origin HTTPS| N[Nginx]
@@ -60,6 +65,8 @@ flowchart LR
  R --> G[Budgets and anomaly reads]
  U[Visitor console] -->|Manual stack creation/removal| R
 ```
+
+</details>
 
 The platform principal can assume only allowlisted customer role ARNs. Every read uses explicit short-lived target credentials. On verification, the server validates the assumed identity, verifies the exact customer role trust policy via a scoped IAM `GetRole` call, and discovers enabled regions. Session state, temporary credentials, and audit results live strictly in single-worker process RAM—no owner-account fallback, persistent database, visitor access keys, or background scans.
 
