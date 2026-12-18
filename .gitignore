@@ -19,3 +19,7 @@ coverage/
 cloudoptix-role.yaml
 .env.*
 !.env.example
+
+GEMINI.md
+.cursor/
+.kiro/
